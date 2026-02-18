@@ -9,25 +9,22 @@
 
 
 {% block main_content %}
+    <div class="profile-pages-bg d-none d-lg-flex flex-grow-1">
+        <div class="section-colored"></div>
+    </div>
 
-    <div class="container-parent">
-        <div class="profile-pages-bg d-none d-lg-flex flex-grow-1">
-            <div class="section-colored"></div>
-        </div>
-
-        <div class="container">
-            {% include 'components/shipping-payment-tabs-mobile.jinja' %}
-            <div class="d-flex">
-                {% include 'components/shipping-payment-vertical-menu.jinja' %}
-                <div class="flex-grow-1">
-                    <div class="profile-title d-none d-lg-block theme-text-primary" style="background: #D9D9D9;">
-                        <div class="container py-4 page-breadcurmb">{{ _("Shipping Option") }}</div>
-                    </div>
-                    <div class="account-content account-content-lg">
-                        <div class="tab-content " id="v-pills-tabContent">
-
-                            <!-- tab 1 -->
-                            <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+    <div class="container" style="padding-top: 60px;">
+        {% include 'components/shipping-payment-tabs-mobile.jinja' %}
+        <div class="d-flex" style="gap: 16px;">
+            {% include 'components/shipping-payment-vertical-menu.jinja' %}
+            <div class="flex-grow-1">
+                <div class="profile-title d-none d-lg-block theme-text-primary" style="background: #D9D9D9;">
+                    <div class="container py-4 page-breadcurmb">{{ _("Shipping Option") }}</div>
+                </div>
+                <div class="account-content account-content-lg">
+                    <div class="tab-content " id="v-pills-tabContent">
+                        <!-- tab 1 -->
+                        <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
                                 <div class="mt-5 mb-5 tab-content-shipping">
 
                                     <div class="card-table d-none d-lg-block">
@@ -168,10 +165,10 @@
 
 
                                 </div>
-                            </div>
+                        </div>
 
-                            <!-- tab 2 -->
-                            <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+                        <!-- tab 2 -->
+                        <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
                                 <div class="mt-5 mb-5">
                                     <div class="d-flex flex-wrap">
                                         {% for payment_method in payment_methods %}
@@ -184,11 +181,11 @@
                                     </div>
                                 </div>
 
-                            </div>
+                        </div>
 
 
-                            <!-- tab 3 -->
-                            <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+                        <!-- tab 3 -->
+                        <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
 
                                 {% for store_bank in banks %}
                                     <div class="mt-5 mb-5">
@@ -225,16 +222,12 @@
                                     </div>
                                 {% endfor %}
 
-                            </div>
-
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
-
 {% endblock %}
 
 {% block footer_scripts %}

@@ -1,123 +1,125 @@
 <div class="search-header header-theme-bg-primary">
-    <div class="container ">
+    <div class="container">
         <div class="d-flex align-items-center search-header-bar">
-            <div class="d-flex align-items-center bd-highlight header-logo">
+            <div class="header-logo">
 
-                {% if template != 'home' %}
-                    <button onclick="goBack()" class="ic-menu-back d-block d-lg-none" type="button", style="all: unset; cursor: pointer;">
-                        <span style="font-weight: bold" class="{% if session.lang == 'ar' %}icon-arrow-right{% else %}icon-arrow-left{% endif %} header-theme-icon-primary"></span>
-                    </button>
-                {% endif %}
-
-                <button onclick="openSlidingMenu()" class="ic menu icon-menu-top d-block d-lg-none" type="button" tabindex="1",   style="all: unset; cursor: pointer;">
-                    <span class="icon-menu_open_black_24dp-1 header-theme-icon-primary"></span>
+                <button onclick="openSlidingMenu()" class="ic menu icon-menu-top d-block d-lg-none" type="button"
+                    tabindex="1" , style="all: unset; cursor: pointer;">
+                    <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8.75 14C8.33579 14 8 14.3358 8 14.75C8 15.1642 8.33579 15.5 8.75 15.5H16.75C17.1642 15.5 17.5 15.1642 17.5 14.75C17.5 14.3358 17.1642 14 16.75 14H8.75ZM0.75 7C0.335787 7 0 7.33579 0 7.75C0 8.16421 0.335787 8.5 0.75 8.5H16.75C17.1642 8.5 17.5 8.16421 17.5 7.75C17.5 7.33579 17.1642 7 16.75 7H0.75ZM4.75 0C4.33579 4.07382e-08 4 0.335787 4 0.75C4 1.16421 4.33579 1.5 4.75 1.5H16.75C17.1642 1.5 17.5 1.16421 17.5 0.75C17.5 0.335786 17.1642 -4.07382e-08 16.75 0H4.75Z"
+                            fill="#161616" />
+                    </svg>
                 </button>
 
                 <a href="/" style="width: auto; height: 100%; display: block">
                     {% if settings.header_logo %}
-                        {% set logoUrl = settings.header_logo %}
+                    {% set logoUrl = settings.header_logo %}
                     {% else %}
-                        {% set logoUrl = store.logo %}
+                    {% set logoUrl = store.logo %}
                     {% endif %}
                     {% if settings.header_logo_mobile %}
-                        {% set logoUrlMobile = settings.header_logo_mobile %}
+                    {% set logoUrlMobile = settings.header_logo_mobile %}
                     {% elif store.settings.branding.mobile_app_logo %}
-                        {% set logoUrlMobile = store.settings.branding.mobile_app_logo %}
+                    {% set logoUrlMobile = store.settings.branding.mobile_app_logo %}
                     {% endif %}
 
-                    <img class="image-logo{% if logoUrlMobile is defined and logoUrlMobile is not none %} d-none d-lg-block {% endif %}" src="{{ image_url(logoUrl, h=175, q=100) }}" alt="{{ store.name }}" style="width: auto; max-height: 100%" decoding="async" fetchpriority="high">
+                    <img class="image-logo{% if logoUrlMobile is defined and logoUrlMobile is not none %} d-none d-lg-block {% endif %}"
+                        src="{{ image_url(logoUrl, h=175, q=100) }}" alt="{{ store.name }}"
+                        style="width: auto; max-height: 100%" decoding="async" fetchpriority="high">
 
                     {% if logoUrlMobile %}
-                        <img class="image-logo d-block d-lg-none" src="{{ image_url(logoUrlMobile, h=175, q=100) }}" alt="{{ store.name }}" style="width: auto; max-height: 100%" decoding="async" fetchpriority="high">
+                    <img class="image-logo d-block d-lg-none" src="{{ image_url(logoUrlMobile, h=175, q=100) }}"
+                        alt="{{ store.name }}" style="width: auto; max-height: 100%" decoding="async"
+                        fetchpriority="high">
                     {% endif %}
                 </a>
-                
-            </div>
-            <div class="p-2 d-none d-lg-flex align-items-center bd-highlight search-input lg-search-div flex-grow-1">
-
-                {% set header_options_raw = safeget(settings, "header_options", []) %}
-                {% set header_options =
-                    header_options_raw
-                    if header_options_raw is iterable and header_options_raw is not boolean and header_options_raw is not string
-                    else []
-                %}
-
-
-                {% if not ('hide_search_bar' in header_options) %}
-                <div class="form-group" style="position: relative; margin: 0px">
-                    <span class="icon-search search-input-icon" style="z-index: 1"></span>
-                    <div class="autocomplete" style="position: relative">
-                        <input type="text"
-                               data-cat-id="{{ category.id if category is defined else '' }}"
-                               class="form-control search-input-input"
-                               placeholder="{% if settings.header_search_placeholder %}{{ settings.header_search_placeholder }}{% else %}{{_("Search")}}{% endif %}"
-                        >
-                        <div class="autocomplete-items"></div>
-                    </div>
-                </div>
-                {% endif %}
 
             </div>
-            <div class="bd-highlight d-flex align-items-center justify-content-end header-cart">
-                {% if not ('hide_search_bar' in header_options) %}
-                <div class="d-block d-lg-none sm-search-icon">
-                    <span class="icon-search header-theme-icon-primary"></span>
-                </div>
-                {% endif %}
-                <div class="d-none d-lg-block">
-                    <a href="/cart" style="color: inherit">
-                        <h3 class="cart-header-total"></h3>
-                    </a>
-                </div>
+
+            <div class="header-menu">
+                {% set menu_settings=settings %}{% include 'components/header-mega-menu.jinja' %}
+            </div>
+
+            <div class="header-actions">
                 <div style="position: relative">
-                    <a class="a-shopping-cart" href="{{ url_for('cart_page') }}" style="color: inherit">
-                        <span class="icon-shopping_cart_black_36dp-1-1 header-theme-icon-primary"><span class="path1"></span><span class="path2"></span></span>
-                        <span class="cart-badge d-none"></span>
+                    <a data-bs-toggle="offcanvas" href="#side-cart" aria-controls="side-cart" role="button" aria-label="cart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 6L9 7C9 8.65685 10.3431 10 12 10C13.6569 10 15 8.65685 15 7V6" stroke="#141718" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15.6115 3H8.38851C6.43316 3 4.7644 4.41365 4.44294 6.3424L2.77627 16.3424C2.36992 18.7805 4.25009 21 6.72185 21H17.2782C19.7499 21 21.6301 18.7805 21.2237 16.3424L19.5571 6.3424C19.2356 4.41365 17.5669 3 15.6115 3Z" stroke="#141718" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="cart-badge">0</span>
                     </a>
-                    {% if store.settings.checkout.gift_order_settings.is_gift_order_customer_motivation_enabled == '1' %}
-                      <div id="tooltip" class="d-none popover" role="tooltip">
+
+                    {% if store.settings.checkout.gift_order_settings.is_gift_order_customer_motivation_enabled == '1'%}
+                    <div id="tooltip" class="d-none popover" role="tooltip">
                         <div class="arrow"></div>
+
                         <div class="gift-popover-body">
-                          <img src="{{ 'gift-popover-icon.svg' | asset_url }}" width="24" height="24" />
-                          <p class="h6 my-2">
-                            {{ _('Send as gift') }}
-                          </p>
-                          <button class="btn round primary d-block">
-                            <a href="/cart" class="no-border d-block">
-                              {{ _('continue') }}
-                            </a>
-                          </button>
+                            <img src="{{ 'gift-popover-icon.svg' | asset_url }}" width="24" height="24" />
+
+                            <p class="h6 my-2">
+                                {{ _('Send as gift') }}
+                            </p>
+
+                            <button class="btn round primary d-block">
+                                <a href="/cart" class="no-border d-block">
+                                    {{ _('continue') }}
+                                </a>
+                            </button>
                         </div>
-                      </div>
+                    </div>
                     {% endif %}
                 </div>
+
+                <div class="account-area">
+                    <button onclick="handleLoginAction()" class="account-btn" id="login-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.5588 19.5488C17.5654 16.8918 15.0036 15 12 15C8.99638 15 6.4346 16.8918 5.44117 19.5488M18.5588 19.5488C20.6672 17.7154 22 15.0134 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 15.0134 3.33285 17.7154 5.44117 19.5488M18.5588 19.5488C16.8031 21.0756 14.5095 22 12 22C9.49052 22 7.19694 21.0756 5.44117 19.5488M15 9C15 10.6569 13.6569 12 12 12C10.3431 12 9 10.6569 9 9C9 7.34315 10.3431 6 12 6C13.6569 6 15 7.34315 15 9Z" stroke="#141718" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="window.location.href='{{ url_for("profile") }}'" class="account-btn" id="hello-btn" style="display: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.5588 19.5488C17.5654 16.8918 15.0036 15 12 15C8.99638 15 6.4346 16.8918 5.44117 19.5488M18.5588 19.5488C20.6672 17.7154 22 15.0134 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 15.0134 3.33285 17.7154 5.44117 19.5488M18.5588 19.5488C16.8031 21.0756 14.5095 22 12 22C9.49052 22 7.19694 21.0756 5.44117 19.5488M15 9C15 10.6569 13.6569 12 12 12C10.3431 12 9 10.6569 9 9C9 7.34315 10.3431 6 12 6C13.6569 6 15 7.34315 15 9Z" stroke="#141718" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                {% if not ('hide_search_bar' in header_options) %}
+                <div class="search-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.5 18.5L22 22M21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21C16.7467 21 21 16.7467 21 11.5Z" stroke="#141718" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
 
 <script>
-function openSlidingMenu() {
-    if (window.slidingMenu && window.slidingMenu.open) {
-        window.slidingMenu.open();
-
-    } else if (typeof SlideMenu !== 'undefined') {
-        var element = document.getElementById('sliding-menu');
-        if (element) {
-            window.slidingMenu = new SlideMenu(element, {
-                position: (window.appDirection === 'ltr') ? 'left' : 'right',
-                showBackLink: true,
-                backLinkBefore: (window.appDirection === 'ltr') ? '<span class="icon-arrow_left slide-menu-arrow slide-menu-arrow-back"></span>' : '<span class="icon-arrow_right slide-menu-arrow slide-menu-arrow-back"></span>',
-                submenuLinkAfter: (window.appDirection === 'ltr') ? '<span class="icon-arrow_right slide-menu-arrow"></span>' : '<span class="icon-arrow_left slide-menu-arrow"></span>'
-            });
-
-            if (typeof $ !== 'undefined') {
-                element.addEventListener('sm.open', () => $('body').addClass('sidenav-open'));
-                element.addEventListener('sm.close', () => $('body').removeClass('sidenav-open'));
-            }
-
+    function openSlidingMenu() {
+        if (window.slidingMenu && window.slidingMenu.open) {
             window.slidingMenu.open();
+
+        } else if (typeof SlideMenu !== 'undefined') {
+            var element = document.getElementById('sliding-menu');
+            if (element) {
+                window.slidingMenu = new SlideMenu(element, {
+                    position: (window.appDirection === 'ltr') ? 'left' : 'right',
+                    showBackLink: true,
+                    backLinkBefore: (window.appDirection === 'ltr') ? '<span class="icon-arrow_left slide-menu-arrow slide-menu-arrow-back"></span>' : '<span class="icon-arrow_right slide-menu-arrow slide-menu-arrow-back"></span>',
+                    submenuLinkAfter: (window.appDirection === 'ltr') ? '<span class="icon-arrow_right slide-menu-arrow"></span>' : '<span class="icon-arrow_left slide-menu-arrow"></span>'
+                });
+
+                if (typeof $ !== 'undefined') {
+                    element.addEventListener('sm.open', () => $('body').addClass('sidenav-open'));
+                    element.addEventListener('sm.close', () => $('body').removeClass('sidenav-open'));
+                }
+
+                window.slidingMenu.open();
+            }
         }
     }
-}
 </script>

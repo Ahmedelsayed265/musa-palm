@@ -1,0 +1,45 @@
+{
+  "section_id": "uuid",
+  "template": "sections/hero-section.jinja",
+  "icon": "fal fa-home",
+  "name": {
+    "ar": "الرئيسية",
+    "en": "Hero"
+  },
+  "settings": [
+    {
+      "id": "hero_slides",
+      "type": "list",
+      "label": {
+        "ar": "السلايدات",
+        "en": "Slides"
+      },
+      "settings": [
+        {
+          "id": "image_desktop",
+          "type": "image",
+          "label": {
+            "ar": "صورة الDesktop",
+            "en": "Desktop Image"
+          }
+        },
+        {
+          "id": "image_mobile",
+          "type": "image",
+          "label": {
+            "ar": "صورة الجوال",
+            "en": "Mobile Image"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "URL"
+          }
+        }
+      ]
+    }
+  ]
+}

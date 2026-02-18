@@ -1,0 +1,53 @@
+<section id="{{ sectionId }}" section-id="{{ sectionId }}" class="categories_section padded_sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 p-0">
+                <h2 class="section_title" style="color: {{settings.title_color}};">{{settings.title}}</h2>
+            </div>
+
+            <div class="col-12 p-0 mt-3">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        {% for category in safeget(settings, 'categories', []) %}
+                        <div class="swiper-slide">
+                            <div class="category_item">
+                                <div class="category_image">
+                                    <img loading="lazy" class="lazy-img" src="{{ category.image }}"
+                                        alt="{{ category.title }}">
+                                </div>
+
+                                <div class="category_title">
+                                    <h3 style="color: {{category.color}};">{{ category.title }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Swiper('[section-id="{{ sectionId }}"] .swiper', {
+            slidesPerView: 5.5,
+            spaceBetween: 20,
+            breakpoints: {
+                0: {
+                    slidesPerView: 3.5,
+                    spaceBetween: 12,
+                },
+                768: {
+                    slidesPerView: 4.5,
+                    spaceBetween: 12,
+                },
+                1024: {
+                    slidesPerView: 5.5,
+                    spaceBetween: 20,
+                },
+            },
+        });
+    });
+</script>

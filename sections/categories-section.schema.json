@@ -1,0 +1,69 @@
+{
+  "section_id": "uuid",
+  "template": "sections/categories-section.jinja",
+  "icon": "fal fa-home",
+  "name": {
+    "ar": "تصنيفات متحركة",
+    "en": "Categories"
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "عنوان القسم",
+        "en": "Section Title"
+      }
+    },
+    {
+      "id": "title_color",
+      "type": "color",
+      "label": {
+        "ar": "لون العنوان",
+        "en": "Title Color"
+      }
+    },
+    {
+      "id": "categories",
+      "type": "list",
+      "label": {
+        "ar": "التصنيفات",
+        "en": "Categories"
+      },
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "عنوان التصنيف",
+            "en": "Category Title"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة التصنيف",
+            "en": "Category Image"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "رابط التصنيف",
+            "en": "Category URL"
+          }
+        },
+        {
+          "id": "color",
+          "type": "color",
+          "label": {
+            "ar": "لون النص",
+            "en": "Text Color"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<section id="{{ sectionId }}" section-id="{{ sectionId }}" class="blogs_section padded_sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 p-0">
+                <h2 class="section_title" style="color: {{settings.title_color}};">{{settings.title}}</h2>
+            </div>
+
+            <div class="col-12 p-0">
+                <div class="blogs">
+                    {% for blog in safeget(settings, "blogs", []) %}
+                        {% set index=loop.index0 %}{% include 'components/blog-card.jinja' %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

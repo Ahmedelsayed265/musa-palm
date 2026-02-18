@@ -1,0 +1,35 @@
+{
+  "section_id": "uuid",
+  "template": "sections/products-section.jinja",
+  "icon": "fal fa-home",
+  "name": {
+    "ar": "المنتجات",
+    "en": "Products"
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "عنوان القسم",
+        "en": "Section Title"
+      }
+    },
+    {
+      "id": "title_color",
+      "type": "color",
+      "label": {
+        "ar": "لون العنوان",
+        "en": "Title Color"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "اختر قائمة المنتجات ",
+        "en": "Select category products"
+      }
+    }
+  ]
+}

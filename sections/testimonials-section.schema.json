@@ -1,0 +1,79 @@
+{
+  "section_id": "uuid",
+  "template": "sections/testimonials-section.jinja",
+  "icon": "fal fa-home",
+  "name": {
+    "ar": "اراء العملاء",
+    "en": "Testimonials"
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "عنوان القسم",
+        "en": "Section Title"
+      }
+    },
+    {
+      "id": "title_color",
+      "type": "color",
+      "label": {
+        "ar": "لون العنوان",
+        "en": "Title Color"
+      }
+    },
+    {
+      "id": "testimonials",
+      "type": "list",
+      "label": {
+        "ar": "اراء العملاء",
+        "en": "Testimonials"
+      },
+      "settings": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": {
+            "ar": "الاسم",
+            "en": "Name"
+          }
+        },
+        {
+          "id": "position",
+          "type": "text",
+          "label": {
+            "ar": "المسمى الوظيفي",
+            "en": "Position"
+          }
+        },
+        {
+          "id": "content",
+          "type": "textarea",
+          "label": {
+            "ar": "المحتوى",
+            "en": "Content"
+          }
+        },
+        {
+          "id": "rating",
+          "type": "number",
+          "label": {
+            "ar": "التقييم",
+            "en": "Rating"
+          },
+          "min": 1,
+          "max": 5
+        },
+        {
+          "id": "avatar",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Avatar"
+          }
+        }
+      ]
+    }
+  ]
+}

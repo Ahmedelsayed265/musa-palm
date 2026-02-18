@@ -1,0 +1,55 @@
+{
+  "section_id": "uuid",
+  "template": "sections/categories-grid-section.jinja",
+  "icon": "fal fa-th-large",
+  "name": {
+    "ar": "شبكة تصنيفات",
+    "en": "Categories grid"
+  },
+  "settings": [
+    {
+      "id": "categories",
+      "type": "list",
+      "max_items": 6,
+      "label": {
+        "ar": "عنوان الشبكة",
+        "en": "Grid Title"
+      },
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          }
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        },
+        {
+          "id": "link_text",
+          "type": "text",
+          "default": "تسوق الآن",
+          "label": {
+            "ar": "نص الرابط",
+            "en": "Link Text"
+          }
+        }
+      ]
+    }
+  ]
+}

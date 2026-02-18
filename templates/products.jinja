@@ -30,7 +30,7 @@
         {% if  products.filters|length > 0 %}
             {% set async=true %} {% include 'vitrin:products/filters.jinja' %}
         {% endif %}
-        <div class="products-container flex-grow-1 pt-4">
+        <div class="products-container flex-grow-1">
             <div>
                 {% set count=products.count %}{% set has_products_filtration=(products.filters|length > 0) %}{% include 'components/products-filter.jinja' %}
             </div>

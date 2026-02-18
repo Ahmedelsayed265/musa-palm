@@ -1,0 +1,14 @@
+{% if blog %}
+<div class="blog-card">
+    <div class="blog-card__image">
+        <img src="{{ blog.image }}" alt="{{ blog.title }}">
+    </div>
+
+    <div class="blog-card__content">
+        <span>{{ blog.date }}</span>
+        <h3 class="blog-card__title">{{ blog.title }}</h3>
+        <p class="blog-card__description">{{ blog.description }}</p>
+        <a href="{{ blog.url }}" class="blog-card__link">{{ blog.link_text }}</a>
+    </div>
+</div>
+{% endif %}

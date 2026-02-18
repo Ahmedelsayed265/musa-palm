@@ -120,6 +120,7 @@
             <div>
                 {% set count=products.count %}{% set has_products_filtration=(products.filters|length > 0) %}{% include 'components/products-filter.jinja' %}
             </div>
+            
             <div id="products-list" class="row products-list">
                 {% for product in products.results %}
 

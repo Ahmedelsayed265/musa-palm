@@ -1,0 +1,77 @@
+{
+  "section_id": "uuid",
+  "template": "sections/blogs-section.jinja",
+  "icon": "fal fa-th-large",
+  "name": {
+    "ar": "قسم المدونة",
+    "en": "Blogs section"
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    {
+      "id": "blogs",
+      "type": "list",
+      "label": {
+        "ar": "المدونة",
+        "en": "Blogs"
+      },
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "description",
+          "type": "text",
+          "label": {
+            "ar": "الوصف",
+            "en": "Description"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          }
+        },
+        {
+          "id": "link_text",
+          "type": "text",
+          "label": {
+            "ar": "نص الرابط",
+            "en": "Link text"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Url"
+          }
+        },
+        {
+          "id": "date",
+          "type": "text",
+          "label": {
+            "ar": "التاريخ",
+            "en": "Date"
+          }
+        }
+      ]
+    }
+  ]
+}

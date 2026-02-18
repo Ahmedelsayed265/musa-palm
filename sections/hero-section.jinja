@@ -1,0 +1,45 @@
+<section id="{{ sectionId }}" section-id="{{ sectionId }}" class="hero_section">
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            {% for slide in safeget(settings, 'hero_slides', []) %}
+            <div class="swiper-slide">
+                {% if slide.image_desktop %}
+                <picture>
+                    {% if slide.image_mobile %}
+                    <source media="(max-width: 767px)" srcset="{{ slide.image_mobile }}">
+                    {% endif %}
+                    <source media="(min-width: 768px)" srcset="{{ slide.image_desktop }}">
+                    <img loading="lazy" width="1600" height="700" class="lazy-img" src="{{ slide.image_desktop }}"
+                        alt="banner-desktop">
+                </picture>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Swiper('[section-id="{{ sectionId }}"] .swiper', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            effect: "fade",
+            fadeEffect: {
+                crossFade: true,
+            },
+            pagination: {
+                el: '[section-id="{{ sectionId }}"] .swiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '[section-id="{{ sectionId }}"] .swiper .swiper-button-next',
+                prevEl: '[section-id="{{ sectionId }}"] .swiper .swiper-button-prev',
+            },
+        });
+    });
+</script>

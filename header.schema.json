@@ -96,40 +96,79 @@
       },
       "settings": [
         {
-          "id": "url",
-          "type": "url",
-          "label": {
-            "ar": "الرابط",
-            "en": "Link"
-          },
-          "info": {
-            "ar": "في حال كان الحقل فارغا لن يتم الانتقال للرابط عند الضغط",
-            "en": "This is an info text sample here"
-          }
-        },
-        {
-          "id": "text",
-          "type": "text",
-          "label": {
-            "ar": "النص",
-            "en": "Text"
-          }
-        },
-        {
           "id": "display",
           "type": "checkbox",
           "label": {
-            "ar": "إظهار",
-            "en": "Display menu"
+            "ar": "إظهار شريط التنبيهات",
+            "en": "Display announcement bar"
           }
         },
         {
-          "id": "text_color",
+          "id": "background_color",
           "type": "color",
           "label": {
-            "ar": "لون النص",
-            "en": "Text color"
+            "ar": "لون الخلفية",
+            "en": "background color"
           }
+        },
+        {
+          "id": "advertisement_bar",
+          "type": "list",
+          "noLabel": true,
+          "settings_label": {
+            "ar": "الاعلان",
+            "en": "Advertisement"
+          },
+          "settings": [
+            {
+              "id": "image",
+              "type": "image",
+              "label": {
+                "ar": "الصورة",
+                "en": "Image"
+              }
+            },
+            {
+              "id": "text",
+              "type": "text",
+              "label": {
+                "ar": "نص الاعلان",
+                "en": "text"
+              }
+            },
+            {
+              "id": "text_color",
+              "type": "color",
+              "label": {
+                "ar": "لون النص",
+                "en": "text color"
+              }
+            },
+            {
+              "id": "url",
+              "type": "url",
+              "label": {
+                "ar": "الرابط",
+                "en": "Link"
+              }
+            },
+            {
+              "id": "url_color",
+              "type": "color",
+              "label": {
+                "ar": "لون الرابط",
+                "en": "Link color"
+              }
+            },
+            {
+              "id": "link_text",
+              "type": "text",
+              "label": {
+                "ar": "نص الرابط",
+                "en": "Link text"
+              }
+            }
+          ]
         },
         {
           "id": "page_display",
@@ -155,41 +194,6 @@
               "value": "home"
             }
           ]
-        },
-        {
-          "id": "background_color",
-          "type": "color",
-          "label": {
-            "ar": "لون الخلفية",
-            "en": "Text color"
-          }
-        },
-        {
-          "id": "enable_animation",
-          "type": "checkbox",
-          "label": {
-            "ar": "تمكين التحريك",
-            "en": "Enable animation"
-          },
-          "default": false
-        },
-        {
-          "id": "animation_speed",
-          "type": "number",
-          "label": {
-            "ar": "سرعة التحريك",
-            "en": "Animation speed"
-          },
-          "default": 50
-        },
-        {
-          "id": "pause_on_hover",
-          "type": "checkbox",
-          "label": {
-            "ar": "ايقاف التحريك عند النقر",
-            "en": "Pause on hover"
-          },
-          "default": false
         }
       ]
     }

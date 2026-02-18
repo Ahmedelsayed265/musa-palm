@@ -1,33 +1,49 @@
 <header id="{{ sectionId }}" section-id="{{ sectionId }}" class='d-flex flex-column'>
 
-    {% include 'vitrin:shared/store_messages.jinja' %}
-    {% set ab_settings=settings %}{% include 'components/header-announcement-bar.jinja' %}
-    {% set multiple_countries = store.countries | length > 1 %}
-    {% set multiple_languages = store.languages | length > 1 %}
+  {% include 'vitrin:shared/store_messages.jinja' %}
+  {% set ab_settings=settings %}{% include 'components/header-announcement-bar.jinja' %}
+  {% set multiple_countries = store.countries | length > 1 %}
+  {% set multiple_languages = store.languages | length > 1 %}
 
-    {% set header_settings=settings %}{% include 'components/header-account-lang-currency.jinja' %}
-
-
-
-  <div {% if safeget(settings, "header_sticky", true) %} id="fixed-header" {% endif %} style="z-index: 3">
-    <!-- input search for mobile view -->
-    <div style="z-index: 3">
-        {% set header_settings=settings %}{% include 'components/header-search-header.jinja' %}
-    </div>
-    <div style="position: relative; z-index: -1">
-        <div class="sm-search-div">
-          <div class="autocomplete" style="position: relative">
-            <input type="text"
-                   data-cat-id="{{ category.id if category is defined else '' }}"
-                   class="form-control search-input-input"
-                   placeholder="{% if settings.header_search_placeholder %}{{ settings.header_search_placeholder }}{% else %}{{ _('Search') }}{% endif %}"
-            >
-            <div class="autocomplete-items"></div>
-          </div>
-        </div>
-    </div>
+  <div id="fixed-header">
+    {% set header_settings=settings %}{% include 'components/header-search-header.jinja' %}
   </div>
 
-    {% set menu_settings=settings %}{% include 'components/header-sliding-menu.jinja' %}
-    {% set menu_settings=settings %}{% include 'components/header-mega-menu.jinja' %}
+  {% set menu_settings=settings %}{% include 'components/header-sliding-menu.jinja' %}
+
+
+  <aside data-empty="{{ _('Empty cart') }}" class="offcanvas offcanvas-end block-side-cart" tabindex="-1" id="side-cart"
+    aria-labelledby="offcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasLabel">{{ _("cart content") }}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" color="#000000" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6.00081 17.9992M17.9992 18L6 6.00085" />
+        </svg>
+      </button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="cart-list">
+        <div class="empty-cart-box" id="additional-cart"></div>
+        <ul class="item-inside-cart show side-cart-items d-none"></ul>
+      </div>
+      <div class="loading-cart">
+        <span class="loader-cart"></span>
+      </div>
+      <div class="mt-auto footer-side-cart d-none w-100">
+        <ul class="cart-side-totals" id="cart-side-totals"></ul>
+        <div class="btn-side-cart">
+          <a class="tp-btn tp-btn-primary-outline" href="/cart/view">{{ _("Cart") }}</a>
+          <a zid-visible-customer="true" href="/checkout/choose-address-and-shipping" class="tp-btn tp-btn-primary">
+            {{ _("Complete Order") }}
+          </a>
+          <a zid-visible-guest="true" href="/auth/login?redirect_to=/checkout/choose-address-and-shipping"
+            class="tp-btn tp-btn-primary">
+            {{ _("Complete Order") }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
 </header>

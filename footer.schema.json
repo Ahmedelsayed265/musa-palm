@@ -6,6 +6,32 @@
   },
   "groups": [
     {
+      "id": "about_us",
+      "icon": "font_awesome",
+      "name": {
+        "ar": "عن المتجر",
+        "en": "About us"
+      },
+      "settings": [
+        {
+          "id": "des",
+          "type": "textarea",
+          "label": {
+            "ar": "النص",
+            "en": "Description"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        }
+      ]
+    },
+    {
       "id": "links_1",
       "icon": "font_awesome",
       "name": {
@@ -98,32 +124,6 @@
               }
             }
           ]
-        },
-        {
-          "id": "title",
-          "type": "text",
-          "label": {
-            "ar": "العنوان",
-            "en": "Title"
-          }
-        }
-      ]
-    },
-    {
-      "id": "about_us",
-      "icon": "font_awesome",
-      "name": {
-        "ar": "عن المتجر",
-        "en": "About us"
-      },
-      "settings": [
-        {
-          "id": "des",
-          "type": "textarea",
-          "label": {
-            "ar": "النص",
-            "en": "Description"
-          }
         },
         {
           "id": "title",

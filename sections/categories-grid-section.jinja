@@ -1,0 +1,24 @@
+<section id="{{ sectionId }}" section-id="{{ sectionId }}" class="categories_grid_section padded_sec">
+    <div class="container">
+        <div class="categories-grid">
+            {% for block in safeget(settings, 'categories', safeget(settings, 'list', [])) %}
+            <a href="{{ block.link }}" class="category-card card-{{ loop.index }}">
+
+                <img src="{{ block.image }}" alt="{{ block.title }}">
+
+                <div class="overlay">
+                    <h3>{{ block.title }}</h3>
+                    <span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.8334 10H4.16671" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.16663 15L4.16663 10" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.16663 5L4.16663 10" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{ block.link_text }} 
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

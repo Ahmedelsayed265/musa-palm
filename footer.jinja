@@ -1,3 +1,10 @@
-<footer id="{{ sectionId }}" section-id="{{ sectionId }}" class='d-flex flex-column'>
+<footer id="{{ sectionId }}" section-id="{{ sectionId }}" class='d-flex flex-column position-relative'>
+    <picture>
+        <source media="(max-width: 768px)" srcset="{{ 'footer_shape_sm.png' | asset_url }}">
+        <source media="(min-width: 768px)" srcset="{{ 'footer_shape.png' | asset_url }}">
+        <img src="{{ 'footer_shape.png' | asset_url }}" loading="lazy" alt="" width="auto" height="auto"
+            class="footer-shape">
+    </picture>
+    
     {% set about_settings=settings %}{% include 'components/footer-store-section.jinja' %}
 </footer>

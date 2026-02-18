@@ -1,0 +1,44 @@
+<section id="{{ sectionId }}" section-id="{{ sectionId }}" class="products_section padded_sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 p-0">
+                <h2 class="section_title" style="color: {{settings.title_color}};">{{settings.title}}</h2>
+            </div>
+
+            <div class="col-12 p-0">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        {% for product in safeget(settings, "products.results", []) %}
+                        <div class="swiper-slide">
+                            {% set index=loop.index0 %}{% include 'components/product-card.jinja' %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        new Swiper(".products_section .swiper", {
+            slidesPerView: 4,
+            spaceBetween: 20,
+            breakpoints: {
+                0: {
+                    spaceBetween: 12,
+                    slidesPerView: 1.5,
+                },
+                768: {
+                    spaceBetween: 16,
+                    slidesPerView: 3,
+                },
+                992: {
+                    spaceBetween: 20,
+                    slidesPerView: 4,
+                },
+            },
+        });
+    });
+</script>
