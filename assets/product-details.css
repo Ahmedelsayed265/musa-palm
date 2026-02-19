@@ -901,6 +901,16 @@ th {
     }
 }
 
+.products-details-page .product-images-carousel {
+    min-height: 260px;
+}
+
+@media only screen and (min-width: 768px) {
+    .products-details-page .product-images-carousel {
+        min-height: 360px;
+    }
+}
+
 .product-images-carousel-init {
     overflow: hidden;
 }
