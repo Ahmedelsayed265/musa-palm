@@ -89,7 +89,7 @@ function rowSlideLeft(selector) {
 }
 
 function hideAnnouncementBar() {
-  $('.announcement-bar').addClass('d-none');
+  $('.tp-bar').addClass('d-none');
 }
 
 function hideAvailabilityBar() {
@@ -1065,6 +1065,7 @@ $(document).ready(function () {
 
 function toggleProductAttributeMobile() {
   const filterButton = document.querySelector('.products-list-filter-sm');
+
   if (filterButton) {
     filterButton.classList.toggle('active');
   }

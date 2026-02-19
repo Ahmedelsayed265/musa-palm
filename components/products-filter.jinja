@@ -1,113 +1,102 @@
 <div class="d-flex align-items-center justify-content-between products-filter">
     <div class="d-flex filter-buttons-container">
-            <div class="{% if has_products_filtration %}d-sm-inline-block d-xs-inline-block d-md-none{% else %}d-inline-block{% endif %}" >
+        <div class="{% if has_products_filtration %}d-sm-inline-block d-xs-inline-block d-md-none{% else %}d-inline-block{% endif %}">
+            <button id="products-list-filter"
+                    type="button"
+                    class="btn btn-filter filter-block-width d-lg-none products-list-filter-sm"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#filters-form-collapse-sm"
+                    onclick="toggleProductAttributeMobile()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#93211b" fill="none" stroke="#93211b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.85746 12.5061C6.36901 10.6456 4.59564 8.59915 3.62734 7.44867C3.3276 7.09253 3.22938 6.8319 3.17033 6.3728C2.96811 4.8008 2.86701 4.0148 3.32795 3.5074C3.7889 3 4.60404 3 6.23433 3H17.7657C19.396 3 20.2111 3 20.672 3.5074C21.133 4.0148 21.0319 4.8008 20.8297 6.37281C20.7706 6.83191 20.6724 7.09254 20.3726 7.44867C19.403 8.60062 17.6261 10.6507 15.1326 12.5135C14.907 12.6821 14.7583 12.9567 14.7307 13.2614C14.4837 15.992 14.2559 17.4876 14.1141 18.2442C13.8853 19.4657 12.1532 20.2006 11.226 20.8563C10.6741 21.2466 10.0043 20.782 9.93278 20.1778C9.79643 19.0261 9.53961 16.6864 9.25927 13.2614C9.23409 12.9539 9.08486 12.6761 8.85746 12.5061Z" />
+                </svg>
+                
+                <span>{{ _("Filter") }}</span>
+            </button>
 
-                    <div><label class="filter-result">{{ _("Filter") }}</label></div>
-                    <button id="products-list-filter"
-                            type="button"
-                            class="btn btn-filter filter-block-width d-lg-none products-list-filter-sm"
-                            data-toggle="collapse"
-                            data-target="#filters-form-collapse-sm"
-                            onclick="toggleProductAttributeMobile()"
-                            
+            <button id="products-list-filter"
+                    type="button"
+                    class="btn btn-filter filter-block-width d-none d-lg-block"
+                    data-bs-toggle="modal"
+                    data-bs-target="#filterModal">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#93211b" fill="none" stroke="#93211b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.85746 12.5061C6.36901 10.6456 4.59564 8.59915 3.62734 7.44867C3.3276 7.09253 3.22938 6.8319 3.17033 6.3728C2.96811 4.8008 2.86701 4.0148 3.32795 3.5074C3.7889 3 4.60404 3 6.23433 3H17.7657C19.396 3 20.2111 3 20.672 3.5074C21.133 4.0148 21.0319 4.8008 20.8297 6.37281C20.7706 6.83191 20.6724 7.09254 20.3726 7.44867C19.403 8.60062 17.6261 10.6507 15.1326 12.5135C14.907 12.6821 14.7583 12.9567 14.7307 13.2614C14.4837 15.992 14.2559 17.4876 14.1141 18.2442C13.8853 19.4657 12.1532 20.2006 11.226 20.8563C10.6741 21.2466 10.0043 20.782 9.93278 20.1778C9.79643 19.0261 9.53961 16.6864 9.25927 13.2614C9.23409 12.9539 9.08486 12.6761 8.85746 12.5061Z" />
+                </svg>
+                <span>{{ _("Filter") }}</span>
+            </button>
+        </div>
 
-                    >
-                        <span>{{ _("Filter") }}</span>
-                        &nbsp;
-                        <i class="icon-add filter-icons filters_expanded"></i>
-                        <i class="icon-remove filter-icons filters_not_expanded d-none"></i>
-                    </button>
+        <div class="d-inline-block filter-block-width sort-block-width">
+            <div class="dropdown d-inline-block">
+                <button id="products-list-sort"
+                        type="button"
+                        class="btn btn-filter"
+                        data-bs-toggle="dropdown"
+                        aria-haspopup="true"
+                        aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 7H6" stroke="#93211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 17H9" stroke="#93211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 17L21 17" stroke="#93211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15 7L21 7" stroke="#93211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 7C6 6.06812 6 5.60218 6.15224 5.23463C6.35523 4.74458 6.74458 4.35523 7.23463 4.15224C7.60218 4 8.06812 4 9 4C9.93188 4 10.3978 4 10.7654 4.15224C11.2554 4.35523 11.6448 4.74458 11.8478 5.23463C12 5.60218 12 6.06812 12 7C12 7.93188 12 8.39782 11.8478 8.76537C11.6448 9.25542 11.2554 9.64477 10.7654 9.84776C10.3978 10 9.93188 10 9 10C8.06812 10 7.60218 10 7.23463 9.84776C6.74458 9.64477 6.35523 9.25542 6.15224 8.76537C6 8.39782 6 7.93188 6 7Z" stroke="#93211B" stroke-width="1.5"/>
+                        <path d="M12 17C12 16.0681 12 15.6022 12.1522 15.2346C12.3552 14.7446 12.7446 14.3552 13.2346 14.1522C13.6022 14 14.0681 14 15 14C15.9319 14 16.3978 14 16.7654 14.1522C17.2554 14.3552 17.6448 14.7446 17.8478 15.2346C18 15.6022 18 16.0681 18 17C18 17.9319 18 18.3978 17.8478 18.7654C17.6448 19.2554 17.2554 19.6448 16.7654 19.8478C16.3978 20 15.9319 20 15 20C14.0681 20 13.6022 20 13.2346 19.8478C12.7446 19.6448 12.3552 19.2554 12.1522 18.7654C12 18.3978 12 17.9319 12 17Z" stroke="#93211B" stroke-width="1.5"/>
+                    </svg>
 
-                    <button id="products-list-filter"
-                            type="button"
-                            class="btn btn-filter filter-block-width d-none d-lg-block"
-                            data-toggle="modal"
-                            data-target="#filterModal"
-                    >
-                        <span>{{ _("Filter") }}</span>
-                        &nbsp;
-                        <i class="icon-filter-secondary" aria-hidden="true"></i>
-                    </button>
-                    &nbsp;&nbsp;
+                    <span>
+                        {% if session.query_params.get('sort_by') == 'popularity_order' %}
+                            {{ _("Most popular") }}
+                        {% elif session.query_params.get('sort_by') == 'price' and session.query_params.get('order') == 'asc' %}
+                            {{ _("Low to high") }}
+                        {% elif session.query_params.get('sort_by') == 'price' and session.query_params.get('order') == 'desc' %}
+                            {{ _("High to low") }}
+                        {% else %}
+                            {{ _("Newest") }}
+                        {% endif %}
+                    </span>
+                
+                </button>
 
-            </div>
-
-                <div class="d-inline-block filter-block-width sort-block-width">
-                    <div class="dropdown d-inline-block">
-                        <div><label class="filter-order">{{ _("Sort by") }}</label></div>
-                        <button id="products-list-sort"
-                                type="button"
-                                class="btn btn-filter"
-                                data-toggle="dropdown"
-                                aria-haspopup="true"
-                                aria-expanded="false"
-                        >
-                            <span>
-                                {% if session.query_params.get('sort_by') == 'popularity_order' %}
-                                    {{ _("Most popular") }}
-                                {% elif session.query_params.get('sort_by') == 'price' and session.query_params.get('order') == 'asc' %}
-                                    {{ _("Low to high") }}
-                                {% elif session.query_params.get('sort_by') == 'price' and session.query_params.get('order') == 'desc' %}
-                                    {{ _("High to low") }}
-                                {% else%}
-                                    {{ _("Newest") }}
-                                {% endif %}
-                            </span>
-                            &nbsp;
-                            <i class="icon-swap_vert text hide-ie"></i>
-
-                        </button>
-                        <div class="dropdown-menu select-dropdown">
-
-                                <a class="dropdown-item" onclick="this.href = this.getAttribute('data-href')" data-href="{{ session.url.include_query_params(sort_by='created_at', order='desc') }}">
-                                    {{ _("Newest") }}
-                                </a>
-                                <a class="dropdown-item" onclick="this.href = this.getAttribute('data-href')" data-href="{{ session.url.include_query_params(sort_by='popularity_order', order='asc') }}">
-                                    {{ _("Most popular") }}
-                                </a>
-                                <a class="dropdown-item" onclick="this.href = this.getAttribute('data-href')" data-href="{{ session.url.include_query_params(sort_by='price', order='asc') }}">
-                                    {{ _("Low to high") }}
-                                </a>
-                                <a class="dropdown-item" onclick="this.href = this.getAttribute('data-href')" data-href="{{ session.url.include_query_params(sort_by='price', order='desc') }}">
-                                    {{ _("High to low") }}
-                                </a>
-
-                        </div>
-                    </div>
+                <div class="dropdown-menu select-dropdown">
+                    <a class="dropdown-item"
+                       onclick="this.href = this.getAttribute('data-href')"
+                       data-href="{{ session.url.include_query_params(sort_by='created_at', order='desc') }}">
+                        {{ _("Newest") }}
+                    </a>
+                    <a class="dropdown-item"
+                       onclick="this.href = this.getAttribute('data-href')"
+                       data-href="{{ session.url.include_query_params(sort_by='popularity_order', order='asc') }}">
+                        {{ _("Most popular") }}
+                    </a>
+                    <a class="dropdown-item"
+                       onclick="this.href = this.getAttribute('data-href')"
+                       data-href="{{ session.url.include_query_params(sort_by='price', order='asc') }}">
+                        {{ _("Low to high") }}
+                    </a>
+                    <a class="dropdown-item"
+                       onclick="this.href = this.getAttribute('data-href')"
+                       data-href="{{ session.url.include_query_params(sort_by='price', order='desc') }}">
+                        {{ _("High to low") }}
+                    </a>
                 </div>
-
-
-
+            </div>
         </div>
-
-
-
-        <div class="d-none d-lg-inline-block text-color-primary">
-            {% if count > 0 %}
-                <span class="text-line-height d-inline-block">{{ _("Total ") }}&nbsp;</span>
-                <span id="product-filter-count" class="text text-line-height d-inline-block" style="font-weight: bold">{{count}}&nbsp;</span>
-                <span class="text-line-height d-inline-block">
-                            {{ _("products") }}
-                         </span>
-            {% else %}
-                <span class="text text-line-height d-inline-block"
-                      style="font-weight: bold">{{ _("No products") }}&nbsp;
-                     </span>
-            {% endif %}
-        </div>
-
+    </div>
 </div>
 
 <div id="filters-form-collapse-sm" class="collapse mt-3">
     {% include 'components/products-filter-form.jinja' %}
 </div>
+
 <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-body" style="position: relative">
                 <button id="products-list-filter-form-close"
                         type="button"
-                        class="close btn" data-dismiss="modal" aria-label="Close">
+                        class="close btn"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
                     <span class="icon-times2"></span>
                 </button>
                 {% include 'components/products-filter-form.jinja' %}
@@ -115,4 +104,3 @@
         </div>
     </div>
 </div>
-

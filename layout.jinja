@@ -10,6 +10,7 @@
   {% vitrin_head %}
 
   {% set hide_loader = settings.loading_page_hide_loader %}
+  {% set category_banner = settings.category_page_banner %}
   
   {% if settings.header_logo %}
     {% set logoUrl = settings.header_logo %}
@@ -77,6 +78,8 @@
 
             --main-slider-height: 471.43px;
             --main-slider-sm-height: 115px;
+
+            --bs-dropdown-min-width: 12rem;
             
             --heart-outlined-icon: url('{{ "heart-outlined.svg" | asset_url }}');
             --heart-filled-icon: url('{{ "heart-filled.svg" | asset_url }}');

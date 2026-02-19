@@ -131,6 +131,24 @@
           }
         }
       ]
+    },
+    {
+      "id": "category_page",
+      "icon": "fa fa-cog",
+      "name": {
+        "ar": "صفحة الفئات",
+        "en": "category page"
+      },
+      "settings": [
+        {
+          "id": "banner",
+          "type": "image",
+          "label": {
+            "ar": "بنر الفئة",
+            "en": "Category banner"
+          }
+        }
+      ]
     }
   ]
 }

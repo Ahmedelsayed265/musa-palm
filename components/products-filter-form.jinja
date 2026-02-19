@@ -5,21 +5,18 @@
     {% endfor %}
 
     <div class="form-products-filter">
-            <span class="text-color-primary d-none d-block"
-                  style="font-weight: bold">{{ _("Price") }}&nbsp;</span>
-        <div class="d-block filter-block-width">
+        <span class="text-color-primary d-none d-block"
+                  style="font-weight: bold">{{ _("Price") }}</span>
 
+        <div class="d-block filter-block-width" style="margin-top: 24px;">
             <div class="row">
                 <div class="col">
-                    <label>{{ _("From") }}</label>
-                    <input name="price_min" type="number" class="form-control" placeholder="{{ session.currency.code }}">
+                    <input name="price_min" type="number" class="form-control" placeholder="{{ _("From") }}">
                 </div>
                 <div class="col">
-                    <label>{{ _("To") }}</label>
-                    <input name="price_max" type="number" class="form-control" placeholder="{{ session.currency.code }}">
+                    <input name="price_max" type="number" class="form-control" placeholder="{{ _("To") }}">
                 </div>
             </div>
-
         </div>
 
         <div style="margin:30px 10px">
@@ -28,10 +25,9 @@
             </div>
         </div>
 
-        <div class="d-block filter-block-width mt-3">
+        <div class="d-block filter-block-width mt-3" style="padding-right: 12px;">
                 <span>
-                    <label id="products-list-filter-form-checkbox-on-sale"
-                           class="btn btn-sale-price">
+                    <label id="products-list-filter-form-checkbox-on-sale">
                         <span class="checkbox-container checkbox-container-small">
                             <input class="custom-checkbox-input"
                                    type="checkbox"
@@ -44,14 +40,15 @@
                 </span>
         </div>
 
-        <div class="form-group mt-3 d-flex justify-content-end">
+        <div class="form-group mt-3 d-flex justify-content-end" style="gap: 12px;">
             <button id="products-list-filter-form-clear"
-                    type="button" class="btn round btn-white" onclick="clearFilters()">
-                <span style="padding: 0px 20px">{{ _("Clear") }}</span>
-            </button>&nbsp;&nbsp;
+                    type="button" class="tp-btn tp-btn-primary-outline" onclick="clearFilters()">
+                <span style="padding: 0px 42px">{{ _("Clear") }}</span>
+            </button>
+
             <button id="products-list-filter-form-save"
-                    type="submit" class="btn round primary">
-                <span style="padding: 0px 20px">{{ _("Save") }}</span>
+                    type="submit" class="tp-btn tp-btn-primary">
+                <span style="padding: 0px 42px">{{ _("Save") }}</span>
             </button>
         </div>
 

@@ -292,7 +292,7 @@ msgid "Logout"
 msgstr "تسجيل الخروج"
 
 msgid "Cart"
-msgstr "السلة"
+msgstr "سلة المشتريات"
 
 msgid "Enjoy free shipping for the cities"
 msgstr "استمتع بالشحن المجاني للمدن"
