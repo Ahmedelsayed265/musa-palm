@@ -100,7 +100,7 @@ msgid "add to cart"
 msgstr "أضف إلى السلة"
 
 msgid "Buy now"
-msgstr "اشترِ الآن"
+msgstr "إشتري الآن"
 
 msgid "Add your question"
 msgstr "أضف سؤالك"
